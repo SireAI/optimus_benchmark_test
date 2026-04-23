@@ -1,7 +1,11 @@
 package com.sire.optimus_benchmark_test
 
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Rule
 
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -15,10 +19,18 @@ import org.junit.Assert.*
  */
 @RunWith(AndroidJUnit4::class)
 class ExampleInstrumentedTest {
+    @get:Rule
+    val composeRule = createAndroidComposeRule<MainActivity>()
+
     @Test
     fun useAppContext() {
         // Context of the app under test.
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext
         assertEquals("com.sire.optimus_benchmark_test", appContext.packageName)
+    }
+
+    @Test
+    fun cashAppButton_click_doesNotCrash() {
+        composeRule.onNodeWithText("CashApp").performClick()
     }
 }
