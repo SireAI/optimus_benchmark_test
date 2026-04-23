@@ -1,10 +1,10 @@
 package com.sire.optimus_benchmark_test
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -12,6 +12,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -33,12 +34,19 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun CrashButtonScreen(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+
     Box(
         modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
-        Button(onClick = { error("Crash button clicked") }) {
-            Text("Crash App")
+        Button(
+            onClick = {
+                // Surface success to the user instead of throwing from the UI event handler.
+                Toast.makeText(context, R.string.toast_success, Toast.LENGTH_SHORT).show()
+            }
+        ) {
+            Text(text = "CashApp")
         }
     }
 }
