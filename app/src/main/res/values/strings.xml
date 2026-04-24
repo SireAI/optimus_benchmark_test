@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">optimus_benchmark_test</string>
+    <string name="crash_button_label">Crash App</string>
+    <string name="click_success_message">成功</string>
 </resources>
